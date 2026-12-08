@@ -12,7 +12,7 @@ public class KlassenTest extends Workable {
     @Override
     public void doWork() {
         SwingUtilities.invokeLater(() -> {
-            FrmMain frm1 = new FrmMain();
+            FrmMain2 frm1 = new FrmMain2();
         });
     }
 }

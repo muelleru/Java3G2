@@ -1,5 +1,6 @@
 package b_klassen;
 
+import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -12,9 +13,16 @@ public class ButtonListener implements ActionListener {
     }
     @Override
     public void actionPerformed(ActionEvent e) {
-        switch(op) {
-         case "+" ->  main.onPlus();
-         case "-" -> main.onMinus();
+        if(e.getSource() instanceof JButton tmp)
+        {
+            switch(tmp.getText()) {
+                case "+" ->  main.onPlus();
+                case "-" -> main.onMinus();
+            }
         }
+//        switch(op) {
+//            case "+" ->  main.onPlus();
+//            case "-" -> main.onMinus();
+//        }
     }
 }
