@@ -6,6 +6,7 @@ import a_verschiedenes.nonnull.NonNull;
 import a_verschiedenes.optionaltest.OptionalTest;
 import a_verschiedenes.switches.Switches;
 import a_verschiedenes.typeinference.TypeInference;
+import aufgaben.lambdas.AufgabeLambdas;
 import b_klassen.KlassenTest;
 import c_lambdas.Lambdas;
 
@@ -22,7 +23,8 @@ public class Main {
                 new TypeInference(false),
                 new Switches(false),
                 new KlassenTest(false),
-                new Lambdas(true)
+                new Lambdas(false),
+                new AufgabeLambdas(true)
         );
         for(Workable worker : workerlist) {
             if(worker.getActive() == true) {
