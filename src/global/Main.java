@@ -18,7 +18,7 @@ public class Main {
                 new OptionalTest(false),
                 new InitList(false),
                 new TypeInference(false),
-                new Switches(true)
+                new Switches(false)
         );
         for(Workable worker : workerlist) {
             if(worker.getActive() == true) {

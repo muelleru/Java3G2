@@ -48,7 +48,9 @@ public class InstanceOfTest extends Workable {
         if(t2 instanceof Hund tmp) {
             tmp.fressen();
         }
-
+        // IF TIME == 12:10 THEN
+        //      PAUSE BIS 13:00
+        // END IF
 
     }
 
