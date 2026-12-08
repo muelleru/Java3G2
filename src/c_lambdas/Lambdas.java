@@ -63,10 +63,13 @@ public class Lambdas extends Workable {
 //            else
 //                return 0;});
         //System.out.println(liste);
+        final int ii = 42; // Vars dürfen nicht im Lambda verändert werden ...
         System.out.println("***********");
-        liste.forEach( (x) -> System.out.println("ELEM: " + x));
+        liste.forEach( (x) -> System.out.println("ELEM: " + ii + x));
         System.out.println("***********");
+        liste.removeIf( (x)-> x.equals("Ole") );
         liste.forEach(System.out::println);
+
     }
     static class LengthComparer implements MyComparator<String> {
         @Override
