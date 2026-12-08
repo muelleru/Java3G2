@@ -47,10 +47,31 @@ public class FrmMain extends JFrame {
         pnlMain.add(txtZ2);
         pnlMain.add(lblGleich);
         pnlMain.add(txtErg);
-        // setLayout(null);
-        // pnlMain.setLayout(null);
 
+        btnAdd.addActionListener(new ButtonListener(this,"+"));
+        btnSub.addActionListener(new ButtonListener(this,"-"));
+    }
 
+    public void onPlus() {
+        try {
+            int z1 = Integer.parseInt(txtZ1.getText());
+            int z2 = Integer.parseInt(txtZ2.getText());
+            int res = z1+z2;
+            txtErg.setText(Integer.toString(res));
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,e.getMessage(),"ERROR",JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    public void onMinus() {
+        try {
+            int z1 = Integer.parseInt(txtZ1.getText());
+            int z2 = Integer.parseInt(txtZ2.getText());
+            int res = z1-z2;
+            txtErg.setText(Integer.toString(res));
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,e.getMessage(),"ERROR",JOptionPane.ERROR_MESSAGE);
+        }
     }
 
 
