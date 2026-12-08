@@ -14,5 +14,8 @@ public class KlassenTest extends Workable {
         SwingUtilities.invokeLater(() -> {
             FrmMain2 frm1 = new FrmMain2();
         });
+        SwingUtilities.invokeLater(() -> {
+            FrmMain frm = new FrmMain();
+        });
     }
 }
