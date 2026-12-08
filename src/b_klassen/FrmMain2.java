@@ -1,8 +1,7 @@
 package b_klassen;
 
 import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.*;
 
 public class FrmMain2 extends JFrame {
 
@@ -72,8 +71,41 @@ public class FrmMain2 extends JFrame {
         pnlMain.add(lblGleich);
         pnlMain.add(txtErg);
 
-        btnAdd.addActionListener(new ButtonListener("+"));
-        btnSub.addActionListener(new ButtonListener("-"));
+      //  btnAdd.addActionListener(new ButtonListener("+"));
+      //  btnSub.addActionListener(new ButtonListener("-"));
+        // Anonyme Klasse und ein anonymes Objekt
+        btnAdd.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if(e.getSource() instanceof JButton tmp)
+                {
+                    switch(tmp.getText()) {
+                        case "+" -> onPlus();
+                        case "-" -> onMinus();
+                    }
+                }
+            }
+        });
+        // ActionListener mit Lambda-Ausdruck
+        btnSub.addActionListener( (e) -> {
+            if(e.getSource() instanceof JButton tmp)
+            {
+                switch(tmp.getText()) {
+                    case "+" -> onPlus();
+                    case "-" -> onMinus();
+                }
+            }
+        });
+
+        ActionListener xyz = (abc) -> {};
+        lblGleich.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                                // Inner this => MouseAdapter == this
+                // Outer this => FrmMain2 ==> FrmMain2.this
+                JOptionPane.showMessageDialog(FrmMain2.this,"HIER NICHT KLICKEN","ERROR",JOptionPane.ERROR_MESSAGE);
+            }
+        });
     }
 
     public void onPlus() {
