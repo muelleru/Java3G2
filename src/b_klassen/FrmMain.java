@@ -38,8 +38,8 @@ public class FrmMain extends JFrame {
         lblGleich = new JLabel(" => ");
         lblGleich.setBounds(320,10,80,25);
 
-        txtZ2 = new JTextField();
-        txtZ2.setBounds(410,10,100,25);
+        txtErg = new JTextField();
+        txtErg.setBounds(410,10,100,25);
 
         pnlMain.add(txtZ1);
         pnlMain.add(btnAdd);

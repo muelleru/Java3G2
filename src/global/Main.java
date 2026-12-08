@@ -6,6 +6,7 @@ import a_verschiedenes.nonnull.NonNull;
 import a_verschiedenes.optionaltest.OptionalTest;
 import a_verschiedenes.switches.Switches;
 import a_verschiedenes.typeinference.TypeInference;
+import b_klassen.KlassenTest;
 
 import java.util.List;
 
@@ -18,7 +19,8 @@ public class Main {
                 new OptionalTest(false),
                 new InitList(false),
                 new TypeInference(false),
-                new Switches(false)
+                new Switches(false),
+                new KlassenTest(true)
         );
         for(Workable worker : workerlist) {
             if(worker.getActive() == true) {
