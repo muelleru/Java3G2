@@ -25,7 +25,6 @@ public class AufgabeLambdas extends Workable {
     interface IntOperator {
         int f(int am, int b);
     }
-
     public void afg1() {
         IntOperator add = (a, b) -> a + b;
         IntOperator sub = (a, b) -> a - b;
