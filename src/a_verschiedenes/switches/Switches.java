@@ -51,10 +51,9 @@ public class Switches extends Workable {
 
     @Override
     public void doWork() {
-        test1(1);
-        test1(2);
-        test1(3);
-
+        for (int i = 0; i <= 7; i++) {
+            test2(i);
+        }
     }
 
 }
