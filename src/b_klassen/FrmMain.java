@@ -17,7 +17,7 @@ public class FrmMain extends JFrame {
 
     public FrmMain() {
 
-        setBounds(10,10,500,200);
+        setBounds(0,0,530,105);
         setVisible(true);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
