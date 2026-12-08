@@ -7,6 +7,33 @@ public class Switches extends Workable {
         super(active);
     }
 
+    // Record-Typ (Konstante (nicht veränderbare) Objekte)
+    record Circle2(int id, double radius, String farbe) {}
+
+    static class Circle {
+        private int id;
+        private double radius;
+        private String farbe;
+        public Circle(int id, double radius, String farbe) {
+            this.id = id;
+            this.radius = radius;
+            this.farbe = farbe;
+        }
+    }
+    void test3(Object obj) {
+        switch(obj) {
+            case Integer i when i > 10 -> System.out.println("INT > 10");
+            case Integer i -> System.out.println(i + " IST EIN INTEGER");
+            case Circle2(int id, double radius, String farbe)  -> {
+                System.out.println("KREIS");
+                System.out.println("Radius: " + radius);
+            }
+            case Circle c -> System.out.println("EIN KREIS " + c);
+            default -> System.out.println("Unbekannter Typ");
+        }
+    }
+
+
     void test2(int zahl) {
         String ret;
         switch (zahl) {
@@ -49,11 +76,23 @@ public class Switches extends Workable {
         System.out.println(ret);
     }
 
+    Circle2 testrecord() {
+
+        Circle2 c2 = new Circle2(1, 2.0,"grün");
+        System.out.println(c2.farbe());
+        // c2.radius = 3.0;
+        return c2;
+    }
+
     @Override
     public void doWork() {
-        for (int i = 0; i <= 7; i++) {
-            test2(i);
-        }
+        test3(20);
+        test3(5);
+        test3(new Circle2(1,10,"Gelb"));
+        test3(new Circle(1,10,"Gelb"));
+        //        for (int i = 0; i <= 7; i++) {
+//            test2(i);
+//        }
     }
 
 }
