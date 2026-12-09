@@ -2,10 +2,16 @@ package g_reflections;
 
 public class Hamster {
 
+    @CsvName(name="Nr", position = 1)
     private int id;
+    @CsvName(name="Farbe", position = 4)
     private String farbe;
+    @CsvName(name="Name", position = 2)
     private String name;
+    @CsvName(name="Alter",position = 3)
     private int alter;
+    @CsvIgnore
+    private boolean dummy;
 
     public Hamster() {
         this(1,"grün","Waldi",1);
