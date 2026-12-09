@@ -8,7 +8,7 @@ public class Hamster {
     private String farbe;
     @CsvName(name="Name", position = 2)
     private String name;
-    @CsvName(name="Alter",position = 3)
+    @CsvName(name="Alter", position = 3)
     private int alter;
     @CsvIgnore
     private boolean dummy;
