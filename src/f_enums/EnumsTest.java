@@ -9,7 +9,8 @@ import java.util.Map;
 public class EnumsTest extends Workable {
 
     enum Farbe { Gruen, Rot, Blau, Gelb, Schwarz, Weiss}
-    enum Color { Gruen(0,255,0), Rot(255,0,0), Blau(0,0,255), Gelb(0,255,255),
+    enum Color { Gruen(0,255,0), Rot(255,0,0), Blau(0,0,255),
+        Gelb(0,255,255), Hellblau(128,128,255),
         Schwarz(0,0,0), Weiss(255,255,255);
         private int red;
         private int green;
