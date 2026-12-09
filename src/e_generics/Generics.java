@@ -48,11 +48,67 @@ public class Generics extends Workable {
         }
     }
 
+    interface ITier {}
+
+    class Tier implements ITier{
+        @Override
+        public String toString() {
+            return "Tier";
+        }
+    }
+    class Hund extends Tier {
+        @Override
+        public String toString() {
+            return "Hund";
+        }
+    }
+    class Katze extends Tier {
+        public String toString() {
+            return "Katze";
+        }
+    }
+
+    void addTier(List<? extends Tier>tierliste, Tier t) {
+        // tierliste könnte Liste von Hund oder Liste von Katze sein
+        // t könnte Hund oder Katze sein
+
+        // tierliste.add(t);
+    }
+
+    // Kontravarianz
+    void addHund(List<? super Hund> tierliste, Hund t) {
+        // tierliste : List<Hund> oder List<Tier>
+        // t : Hund
+        tierliste.add(t);
+    }
+
+    // Kovarianz
+    void printTiere(List<? extends Tier> tierliste) {
+        System.out.println("**** TIERE ****");
+        for (Tier t : tierliste) {
+            System.out.println("Tier: " + t);
+        }
+    }
+
+    void test3() {
+        List<Hund> hundeliste = new ArrayList<>(List.of(new Hund()));
+        hundeliste.add(new Hund());
+        hundeliste.add(new Hund());
+        // hundeliste.add(new Tier());
+        // hundeliste.add(new Katze());
+        printTiere(hundeliste);
+        addHund(hundeliste, new Hund());
+
+        List<Tier> tierliste = new ArrayList<>();
+        tierliste.add(new Hund());
+        tierliste.add(new Tier());
+        tierliste.add(new Katze());
+        printTiere(tierliste);
+        addHund(tierliste,new Hund());
+    }
     @Override
     public void doWork() {
-        test1();
-        test2();
-
+        test3();
     }
 
 }
