@@ -11,6 +11,7 @@ import b_klassen.KlassenTest;
 import c_lambdas.Lambdas;
 import d_funcprog.FuncProg;
 import e_generics.Generics;
+import f_enums.EnumsTest;
 
 import java.util.List;
 
@@ -28,7 +29,8 @@ public class Main {
                 new Lambdas(false),
                 new AufgabeLambdas(false),
                 new FuncProg(false),
-                new Generics(true)
+                new Generics(false),
+                new EnumsTest(true)
         );
         for(Workable worker : workerlist) {
             if(worker.getActive() == true) {
