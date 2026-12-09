@@ -1,5 +1,6 @@
 package g_reflections;
 
+import data.Person;
 import global.Workable;
 
 import java.lang.reflect.Field;
@@ -38,8 +39,18 @@ public class ReflectionsTest extends Workable {
         // Integer.class
     }
 
+    void test2() {
+        Hamster waldi = new Hamster();
+        waldi.setAlter(12);
+        String header = CsvSerializer.createHeader(Hamster.class);
+        System.out.println(header);
+        String csv = CsvSerializer.serialize(waldi);
+        System.out.println(csv);
+
+        System.out.println(CsvSerializer.createHeader(Person.class));
+    }
     @Override
     public void doWork() {
-        test1();
+        test2();
     }
 }
