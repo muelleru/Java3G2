@@ -10,6 +10,7 @@ import aufgaben.lambdas.AufgabeLambdas;
 import b_klassen.KlassenTest;
 import c_lambdas.Lambdas;
 import d_funcprog.FuncProg;
+import e_generics.Generics;
 
 import java.util.List;
 
@@ -26,7 +27,8 @@ public class Main {
                 new KlassenTest(false),
                 new Lambdas(false),
                 new AufgabeLambdas(false),
-                new FuncProg(true)
+                new FuncProg(false),
+                new Generics(true)
         );
         for(Workable worker : workerlist) {
             if(worker.getActive() == true) {
