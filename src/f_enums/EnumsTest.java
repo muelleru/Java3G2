@@ -76,6 +76,7 @@ public class EnumsTest extends Workable {
     public EnumsTest(boolean active) {
         super(active);
     }
+
     @Override
     public void doWork() {
         test2();

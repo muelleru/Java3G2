@@ -1,0 +1,67 @@
+package g_reflections;
+
+public class Hamster {
+
+    private int id;
+    private String farbe;
+    private String name;
+    private int alter;
+
+    public Hamster() {
+        this(1,"grün","Waldi",1);
+    }
+
+    public Hamster(int id, String farbe, String name, int alter) {
+        this.id = id;
+        this.farbe = farbe;
+        this.name = name;
+        this.alter = alter;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public Hamster setId(int id) {
+        this.id = id;
+        return this;
+    }
+
+    public String getFarbe() {
+        return farbe;
+    }
+
+    public Hamster setFarbe(String farbe) {
+        this.farbe = farbe;
+        return this;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Hamster setName(String name) {
+        this.name = name;
+        return this;
+    }
+
+    public int getAlter() {
+        return alter;
+    }
+
+    public Hamster setAlter(int alter) {
+        this.alter = alter;
+        return this;
+    }
+
+    @Override
+    public String toString() {
+        final StringBuilder sb = new StringBuilder("Hamster{");
+        sb.append("id=").append(id);
+        sb.append(", farbe='").append(farbe).append('\'');
+        sb.append(", name='").append(name).append('\'');
+        sb.append(", alter=").append(alter);
+        sb.append('}');
+        return sb.toString();
+    }
+}
