@@ -38,7 +38,6 @@ public class AufgabeLambdas extends Workable {
         System.out.println();
         System.out.println(ops.get("+").f(10, 20));
         System.out.println(add.f(20,30));
-
     }
 
     public void afg2() {

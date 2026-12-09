@@ -9,6 +9,7 @@ import a_verschiedenes.typeinference.TypeInference;
 import aufgaben.lambdas.AufgabeLambdas;
 import b_klassen.KlassenTest;
 import c_lambdas.Lambdas;
+import d_funcprog.FuncProg;
 
 import java.util.List;
 
@@ -24,7 +25,8 @@ public class Main {
                 new Switches(false),
                 new KlassenTest(false),
                 new Lambdas(false),
-                new AufgabeLambdas(true)
+                new AufgabeLambdas(false),
+                new FuncProg(true)
         );
         for(Workable worker : workerlist) {
             if(worker.getActive() == true) {
