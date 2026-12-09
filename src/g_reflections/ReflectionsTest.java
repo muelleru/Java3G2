@@ -48,6 +48,10 @@ public class ReflectionsTest extends Workable {
         System.out.println(csv);
 
         System.out.println(CsvSerializer.createHeader(Person.class));
+
+        String csvIn = "3;Horst;blau;5";
+        Hamster horsti = CsvSerializer.deserialize(Hamster.class,csvIn);
+        System.out.println(horsti);
     }
     @Override
     public void doWork() {
