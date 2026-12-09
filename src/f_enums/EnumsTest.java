@@ -2,6 +2,10 @@ package f_enums;
 
 import global.Workable;
 
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.Map;
+
 public class EnumsTest extends Workable {
 
     enum Farbe { Gruen, Rot, Blau, Gelb, Schwarz, Weiss}
@@ -37,16 +41,43 @@ public class EnumsTest extends Workable {
         System.out.println("**** ITERATION ****");
         for(Color c : Color.values()) {
             System.out.println(c);
+            System.out.println(c.ordinal() + " : " + c.name());
+            switch (c) {
+                case Blau -> System.out.println("B");
+                case Gruen -> {
+                }
+                case Rot -> System.out.println("R");
+                case Gelb -> {
+                }
+                case Schwarz -> {
+                }
+                case Weiss -> {
+                }
+                default -> System.out.println("Blubbbb");
+            }
         }
 
 
     }
+    void test2() {
+        Map<Color, String> maps = new HashMap<>();
+        maps.put(Color.Blau,"Wasser");
+        maps.put(Color.Weiss,"Schnee");
+        maps.put(Color.Rot,"Feuer");
+
+        EnumMap<Color,String> enumMap2 = new EnumMap<>(Color.class);
+        EnumMap<Color,String> enumMap = new EnumMap<>(maps);
+        for(Color c : enumMap.keySet()) {
+            System.out.println(c + " => " +enumMap.get(c));
+        }
+    }
+
     public EnumsTest(boolean active) {
         super(active);
     }
     @Override
     public void doWork() {
-        test1();
+        test2();
     }
 
 }
