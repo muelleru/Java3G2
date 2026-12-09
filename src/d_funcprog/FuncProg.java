@@ -159,6 +159,7 @@ public class FuncProg extends Workable {
                 counter.replace(x.getNachname(),1+counter.get(x.getNachname()));
             }
         }
+
         for(var kw : groupNachnamen.entrySet()) {
             System.out.println(kw.getKey() + " : " + kw.getValue().size() + " <-> " + counter.get(kw.getKey()));
             //  System.out.println("Personen: " +kw.getValue());
