@@ -61,6 +61,7 @@ public class CsvSerializer {
             int index = 1000;
             SortedMap<Integer, Field> felder = new TreeMap<>();
             for (Field f : meta.getDeclaredFields()) {
+                f.setAccessible(true);
                 CsvName nameAnnotation = f.getAnnotation(CsvName.class);
                 CsvIgnore ignoreAnnotation = f.getAnnotation(CsvIgnore.class);
                 if (ignoreAnnotation == null) {
@@ -75,6 +76,7 @@ public class CsvSerializer {
             }
             int i = 0;
             for (Field f : felder.values()) {
+                f.setAccessible(true);
                 // Typen???
                 if (f.getType() == int.class) {
                     f.set(object, Integer.parseInt(fields[i++]));
