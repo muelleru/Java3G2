@@ -7,11 +7,24 @@ import jakarta.xml.bind.Marshaller;
 import jakarta.xml.bind.Unmarshaller;
 
 import java.io.File;
+import java.util.List;
 
 public class JAXBTest extends Workable {
 
     public JAXBTest(boolean active) {
         super(active);
+    }
+
+    void test4() {
+        try {
+            JAXBContext context = JAXBContext.newInstance(PersonenListe.class);
+            Unmarshaller unmarshaller = context.createUnmarshaller();
+            File file = new File("jaxbpersonen.xml");
+            PersonenListe personen = (PersonenListe) unmarshaller.unmarshal(file); // Deserialisieren
+            personen.forEach(System.out::println);
+        } catch (JAXBException e) {
+            e.printStackTrace();
+        }
     }
 
 
@@ -20,7 +33,6 @@ public class JAXBTest extends Workable {
             JAXBContext context = JAXBContext.newInstance(PersonenListe.class);
             PersonenListe liste = new PersonenListe();
             liste.add(PersonenGenerator.getInstance().createPersonen(100000));
-
             Marshaller marshaller = context.createMarshaller();
             File file = new File("jaxbpersonen.xml");
             marshaller.marshal(liste, file); // Serialisieren
@@ -36,7 +48,7 @@ public class JAXBTest extends Workable {
             Person person;
             Unmarshaller unmarshaller = context.createUnmarshaller();
             File file = new File("jaxbperson.xml");
-            person = (Person)unmarshaller.unmarshal(file); // Deserialisieren
+            person = (Person) unmarshaller.unmarshal(file); // Deserialisieren
             System.out.println(person);
 
         } catch (JAXBException e) {
@@ -60,5 +72,6 @@ public class JAXBTest extends Workable {
     @Override
     public void doWork() {
         test3();
+        test4();
     }
 }
