@@ -4,6 +4,8 @@ import global.Workable;
 import org.jdom2.*;
 import org.jdom2.input.SAXBuilder;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class JDomTest extends Workable {
@@ -13,6 +15,7 @@ public class JDomTest extends Workable {
         super(active);
     }
     void test1() {
+        List<Person> allePersonen = new ArrayList<>();
         try {
             SAXBuilder builder = new SAXBuilder();
             builder.setFeature("http://apache.org/xml/features/disallow-doctype-decl",
@@ -27,8 +30,9 @@ public class JDomTest extends Workable {
                 String nn = xPerson.getChildren("nachname").getFirst().getText();
                 int alter = Integer.parseInt(xPerson.getChildren("alter").getFirst().getText());
                 Person person = new Person(id,vn,nn,alter);
+                allePersonen.add(person);
             }
-
+            allePersonen.forEach(System.out::println);
         } catch (Exception e) {
             e.printStackTrace();
         }
