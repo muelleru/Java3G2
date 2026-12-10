@@ -10,7 +10,7 @@ import java.rmi.registry.Registry;
 public class RmiClient {
     static void main() {
         try {
-            Registry registry = LocateRegistry.getRegistry(4000);
+            Registry registry = LocateRegistry.getRegistry("localhost", 4000);
             // service ist ein Remote-Object => identisch mit dem Server-Objekt
             HundeService  service = (HundeService) registry.lookup("MyService");
 
