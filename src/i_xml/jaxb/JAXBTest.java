@@ -4,6 +4,7 @@ import global.Workable;
 import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBException;
 import jakarta.xml.bind.Marshaller;
+import jakarta.xml.bind.Unmarshaller;
 
 import java.io.File;
 
@@ -11,6 +12,22 @@ public class JAXBTest extends Workable {
 
     public JAXBTest(boolean active) {
         super(active);
+    }
+
+
+
+    void test2() {
+        try {
+            JAXBContext context = JAXBContext.newInstance(Person.class);
+            Person person;
+            Unmarshaller unmarshaller = context.createUnmarshaller();
+            File file = new File("jaxbperson.xml");
+            person = (Person)unmarshaller.unmarshal(file); // Deserialisieren
+            System.out.println(person);
+
+        } catch (JAXBException e) {
+            e.printStackTrace();
+        }
     }
 
     void test1() {
@@ -28,6 +45,6 @@ public class JAXBTest extends Workable {
 
     @Override
     public void doWork() {
-test1();
+        test2();
     }
 }
