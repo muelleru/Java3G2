@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+<!-- data.xml -->
+<!-- eXtensible Markup Language -->
+<!-- StartElement + EndElement  <A></A> -->
+<!-- <person />  Element ohne Endelement -->
+<!-- Attribute <person Id="1" Vorname="Max" /> -->
+<!-- Unterelemente
+     <person>
+        <vorname>Max</vorname>
+                 ^- Textknoten
+-->
 <personen>
-
-
+    <person Id="p1">
+        <vorname>Max</vorname>
+        <nachname>Mustermann</nachname>
+        <alter>99</alter>
+    </person>
+    <person Id="p2">
+        <vorname>Michael</vorname>
+        <nachname>Mitarbeiter</nachname>
+        <alter>55</alter>
+    </person>
 </personen>
