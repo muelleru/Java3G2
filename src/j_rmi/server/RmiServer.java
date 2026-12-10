@@ -9,6 +9,7 @@ public class RmiServer  {
         try {
             Registry registry = LocateRegistry.createRegistry(4000);
             registry.bind("MyService", new HundeServiceImpl());
+
         } catch (Exception e) {
             e.printStackTrace();
         }

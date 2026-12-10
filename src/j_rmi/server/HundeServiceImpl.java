@@ -7,11 +7,10 @@ import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.*;
 
-public class HundeServiceImpl implements HundeService {
+public class HundeServiceImpl extends UnicastRemoteObject implements HundeService {
     private Map<Integer, Hund> hundeListe;
 
-    public HundeServiceImpl() {
-
+    public HundeServiceImpl() throws RemoteException {
         hundeListe = new HashMap<Integer, Hund>(Map.of(
                 1, new Hund(1,"Waldi","Dackel"),
                 2, new Hund(2,"Anton","Schäferhund"),
