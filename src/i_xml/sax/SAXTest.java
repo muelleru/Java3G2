@@ -19,7 +19,7 @@ public class SAXTest extends Workable {
                     true);
             SAXParser parser = factory.newSAXParser();
             File f = new File("data.xml");
-            parser.parse(f, );
+            parser.parse(f, new PersonenHandler());
         } catch (Exception e) {
             e.printStackTrace();
         }
