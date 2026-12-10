@@ -5,13 +5,13 @@ import java.time.LocalDate;
 
 // public enum Geschlecht { Weiblich, Männlich, Divers }
 
-public class Person implements Serializable {
+public class Person  implements Serializable {
     private static final long serialVersionUID = 42;
     private int id;
     private String vorname;
     private String nachname;
     private LocalDate geburt;
-    private /*transient*/ double gehalt; // Nicht serialisieren
+    private transient double gehalt; // Nicht serialisieren
     private Geschlecht geschlecht;
 
     public Person() {

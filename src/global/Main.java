@@ -13,6 +13,7 @@ import d_funcprog.FuncProg;
 import e_generics.Generics;
 import f_enums.EnumsTest;
 import g_reflections.ReflectionsTest;
+import h_serializer.SerializerTest;
 
 import java.util.List;
 
@@ -32,7 +33,8 @@ public class Main {
                 new FuncProg(false),
                 new Generics(false),
                 new EnumsTest(false),
-                new ReflectionsTest(true)
+                new ReflectionsTest(false),
+                new SerializerTest(true)
         );
         for(Workable worker : workerlist) {
             if(worker.getActive() == true) {
