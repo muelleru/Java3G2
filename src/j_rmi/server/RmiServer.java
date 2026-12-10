@@ -4,13 +4,12 @@ import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 
-public class RmiServer {
+public class RmiServer  {
     static void main() {
         try {
             Registry registry = LocateRegistry.createRegistry(4000);
-            registry.bind("MyService", );
-
-        } catch (RemoteException e) {
+            registry.bind("MyService", new HundeServiceImpl());
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
