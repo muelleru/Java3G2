@@ -1,0 +1,40 @@
+package i_xml.jdom;
+
+import global.Workable;
+import org.jdom2.*;
+import org.jdom2.input.SAXBuilder;
+
+import java.util.Objects;
+
+public class JDomTest extends Workable {
+    record Person(int id, String vorname, String nachname, int alter) { }
+
+    public JDomTest(boolean active) {
+        super(active);
+    }
+    void test1() {
+        try {
+            SAXBuilder builder = new SAXBuilder();
+            builder.setFeature("http://apache.org/xml/features/disallow-doctype-decl",
+                    true);
+            Document document = builder.build("data.xml");
+            Element root = document.getRootElement(); //<personen>
+            for(Element xPerson : root.getChildren("person")) {
+                Attribute atId = xPerson.getAttribute("Id");
+                String id = atId == null ? "" : atId.getValue();
+                var liste = xPerson.getChildren("vorname");
+                String vn = liste.size() == 0 ? "Max" : liste.getFirst().getText();
+                String nn = xPerson.getChildren("nachname").getFirst().getText();
+                int alter = Integer.parseInt(xPerson.getChildren("alter").getFirst().getText());
+
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    @Override
+    public void doWork() {
+    test1();
+    }
+}
