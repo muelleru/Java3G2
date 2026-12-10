@@ -3,14 +3,12 @@ package i_xml.jaxb;
 import java.io.Serializable;
 import java.time.LocalDate;
 
-// public enum Geschlecht { Weiblich, Männlich, Divers }
-
 public class Person  {
     private int id;
     private String vorname;
     private String nachname;
     private LocalDate geburt;
-    private double gehalt; // Nicht serialisieren
+    private double gehalt;
     private Geschlecht geschlecht;
 
     public Person() {
