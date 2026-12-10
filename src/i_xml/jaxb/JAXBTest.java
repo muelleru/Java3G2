@@ -15,6 +15,20 @@ public class JAXBTest extends Workable {
     }
 
 
+    void test3() {
+        try {
+            JAXBContext context = JAXBContext.newInstance(PersonenListe.class);
+            PersonenListe liste = new PersonenListe();
+            liste.add(PersonenGenerator.getInstance().createPersonen(100000));
+
+            Marshaller marshaller = context.createMarshaller();
+            File file = new File("jaxbpersonen.xml");
+            marshaller.marshal(liste, file); // Serialisieren
+            System.out.println("OK");
+        } catch (JAXBException e) {
+            e.printStackTrace();
+        }
+    }
 
     void test2() {
         try {
@@ -45,6 +59,6 @@ public class JAXBTest extends Workable {
 
     @Override
     public void doWork() {
-        test2();
+        test3();
     }
 }
