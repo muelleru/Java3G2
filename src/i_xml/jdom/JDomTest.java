@@ -7,7 +7,7 @@ import org.jdom2.input.SAXBuilder;
 import java.util.Objects;
 
 public class JDomTest extends Workable {
-    record Person(int id, String vorname, String nachname, int alter) { }
+    record Person(String id, String vorname, String nachname, int alter) { }
 
     public JDomTest(boolean active) {
         super(active);
@@ -26,7 +26,7 @@ public class JDomTest extends Workable {
                 String vn = liste.size() == 0 ? "Max" : liste.getFirst().getText();
                 String nn = xPerson.getChildren("nachname").getFirst().getText();
                 int alter = Integer.parseInt(xPerson.getChildren("alter").getFirst().getText());
-
+                Person person = new Person(id,vn,nn,alter);
             }
 
         } catch (Exception e) {
