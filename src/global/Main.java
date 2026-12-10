@@ -14,6 +14,7 @@ import e_generics.Generics;
 import f_enums.EnumsTest;
 import g_reflections.ReflectionsTest;
 import h_serializer.SerializerTest;
+import i_xml.dom.DomTest;
 import i_xml.sax.SAXTest;
 
 import java.util.List;
@@ -36,7 +37,8 @@ public class Main {
                 new EnumsTest(false),
                 new ReflectionsTest(false),
                 new SerializerTest(false),
-                new SAXTest(true)
+                new SAXTest(false),
+                new DomTest(true)
         );
         for(Workable worker : workerlist) {
             if(worker.getActive() == true) {

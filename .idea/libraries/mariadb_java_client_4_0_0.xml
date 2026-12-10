@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="mariadb-java-client-4.0.0">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/Libs/mariadb-java-client-4.0.0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/Libs/mssql-jdbc-13.6.0.jre8.jar!/" />
+      <root url="jar://$PROJECT_DIR$/Libs/mssql-jdbc-13.6.0.jre11.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

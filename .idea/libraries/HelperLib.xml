@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="HelperLib">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/Libs/HelperLib.jar!/" />
+      <root url="jar://$PROJECT_DIR$/Libs/HelperLibrary.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
